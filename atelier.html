@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FCF8F3" /><meta name="robots" content="noindex,nofollow">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kRYuEbXnxkOVzkXbaCBU6J3seOP2ZW/a4T2MEt6f86g=' 'sha256-G5V5W1tSTOIhiXaOij4S29MoPTlC4+lSyo7YuySaSiw='; style-src 'sha256-Pr1DTJ0+tTOTJXTWGdq6c+8SXY/ZaEvQmLVZesGBK7Q=' 'self'; font-src 'self' data:; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kRYuEbXnxkOVzkXbaCBU6J3seOP2ZW/a4T2MEt6f86g=' 'sha256-G5V5W1tSTOIhiXaOij4S29MoPTlC4+lSyo7YuySaSiw='; style-src 'sha256-1gaH7Ja3LJMGlKwG1ikW8Wia0YOrDCnZPZ5d6mZOCk0=' 'self'; font-src 'self' data:; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="description" content="Iris School by Irene. Разговорный английский для взрослых с Ирой Болачковой. Попробуйте авторский детектив и выберите формат занятий." />
     <title>Iris School — английский для взрослых с Ирой Болачковой</title>
@@ -1097,8 +1097,8 @@ html:not(.interactive) .hero *{animation:none!important}
  .notes-top{gap:14px;margin-bottom:24px}
 }
 @media(prefers-reduced-motion:no-preference){
- .roll .cinema img{animation:irisUnfold 3s var(--ir-ease) both}
- @keyframes irisUnfold{from{transform:rotate(4deg) scale(1.13);opacity:.28}to{transform:none;opacity:1}}
+ .roll .cinema img{animation:portraitIn 3s var(--ir-ease) both}
+ @keyframes portraitIn{from{transform:scale(1.06);opacity:.72}to{transform:none;opacity:1}}
  .whisper img,.editions b img,#help img,#key img{transition:transform .32s var(--ir-ease)}
  details[open]>summary img{transform:rotate(-18deg)}
  .editions details[open]>div,.whisper[open] p{animation:ir-rise .38s var(--ir-ease) backwards}
@@ -1167,6 +1167,21 @@ footer{border-radius:0}
 footer .end-kicker{color:var(--iris-01)}
 #nav #menu-toggle{background:var(--iris-04);color:var(--iris-02);border-color:transparent;min-height:44px}
 #nav #menu-toggle[aria-expanded=true]{background:var(--iris-03);color:var(--iris-01)}
+#intro-scene .cinema{inset:108px max(6vw,calc(50vw - 600px)) 110px 54%;overflow:hidden;mask:none;-webkit-mask:none;border-radius:3px;max-height:min(65vw,850px);margin-block:auto}
+#intro-scene .cinema img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;filter:none;scale:1.025;transform-origin:50% 38%}
+#intro-scene .whisper{right:auto;left:52%;bottom:max(122px,calc(50% - min(32.5vw,425px) + 13px))}
+#intro-scene .hero-inner{width:min(47vw,640px)}
+@media(max-width:760px){
+ #intro-scene{--photo-h:clamp(210px,min(69vw,34svh),365px);padding-top:calc(104px + var(--photo-h))}
+ #intro-scene .cinema{inset:78px 6vw auto;height:var(--photo-h);max-height:none;translate:none}
+ #intro-scene .cinema img{object-position:center 31%}
+ #intro-scene .hero-inner{width:100%}
+ #intro-scene .whisper{left:10vw;top:calc(48px + var(--photo-h));bottom:auto}
+ #intro-scene .whisper[open]{top:auto;bottom:calc(100% - var(--photo-h) - 96px)}
+ #intro-scene .hero-kicker{margin-bottom:6px}
+}
+.editions details:nth-child(-n+2) summary:before{inset:0;transform:none;background:transparent url(iris-petal.svg) right 9% bottom 32% / auto 64% no-repeat;opacity:1}
+.editions details:nth-child(2) summary:before{opacity:.84}
 </style>
   </head>
   <body>
@@ -1208,15 +1223,15 @@ footer .end-kicker{color:var(--iris-01)}
     <main id="top">
       <!-- Prologue -->
       <section class="hero roll" id="intro-scene"><div class="halo" aria-hidden="true"></div>
-        <div class="cinema"><img src="iris-petal.svg" alt="Дымчато-фиолетовый ирис" fetchpriority="high"></div>
+        <div class="cinema"><img src="portrait.jpeg" width="1152" height="1536" alt="Ира Болачкова, преподаватель английского" fetchpriority="high"></div>
 <div class="hero-inner shell">
-<p class="hero-kicker"><a class="teacher" href="#about"><img src="portrait.jpeg" alt="">Ира Болачкова</a><span></span>Онлайн · A1–C1</p>
+<p class="hero-kicker"><a class="teacher" href="#about">Ира Болачкова</a><span></span>Онлайн · A1–C1</p>
 <h1 class="display t-hero">Английский<br><i>для взрослых</i></h1>
 <p class="hero-lead">Я Ира. Преподаю английский и пишу детективы для уроков. В одном из них часы дважды пробили десять. Как бы вы спросили об этом по-английски?</p>
 <div class="hero-actions"><a class="btn" href="#demo">Попробовать квест <span aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a><a href="#formats" class="link">Форматы и цены</a></div>
 </div>
 <details class="whisper"><summary lang="en"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ijk5IDM0NyAyNDcgMzI0IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0ibmFtZSI+Cjx0aXRsZSBpZD0ibmFtZSI+SXJpcyBTY2hvb2wgYnkgSXJlbmUgwrcg0JvQtdC/0LXRgdGC0L7Qui3Qt9Cw0L/Rj9GC0LDRjzwvdGl0bGU+CjxwYXRoIGZpbGw9IiM1QTExMzkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEwNCA2NjVDMTcyIDY1OSAyNDUgNTc1IDIxMyA1MDdDMjAxIDQ4MSAxNzYgNDgyIDE1OSA0NjlRMTQ1IDQ2MiAxNTAgNDUxUTE0MiA0NDkgMTUwIDQzOFExNDMgNDMwIDE1MyA0MjJRMTQ1IDQxMyAxNTYgNDA1UTE0OSAzOTcgMTU5IDM5M1ExNTUgMzg1IDE2OCAzODRRMTgwIDM4MSAxODQgMzY4UTE4NiAzNjQgMTk0IDM2NVExOTggMzU1IDIxNCAzNThRMjI4IDM0OSAyMzkgMzU1UTI1MSAzNTAgMjYxIDM1OVEyNjcgMzY3IDI4MyAzNjRRMjkxIDM2MiAyOTYgMzcxUTMxMCAzNzIgMzE1IDM4NEMzMzggNDAzIDM0MiA0MjcgMzM4IDQ1NUMzMzUgNDg3IDMxOSA1MTYgMzAwIDU0NUMyNTQgNjEwIDE2NSA2NjkgMTA0IDY2NVoKTTI3NiA0MjBDMzI1IDQ4MyAyNzkgNTc5IDIwNCA2MjJDMjc0IDU3NSAzMDYgNDc5IDI3NiA0MjBaCk0yNTAgNDYzQzI3NyA1MTQgMjQ1IDU3NCAyMDcgNjA2QzI0MCA1NjcgMjYyIDUxOSAyNTAgNDYzWiIvPgo8L3N2Zz4K" alt="">And then?</summary><p>«А что было дальше?» Так я обычно возвращаюсь к вашему рассказу, если мы отвлеклись на грамматику.</p><a href="#notes">Посмотреть примеры</a></details>
-<div class="credits"><a href="https://www.ira-iris.ru/platform/" rel="noreferrer">Кабинет ученика <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a><button type="button" id="replay" aria-label="Повторить анимацию ириса" title="Повторить анимацию"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
+<div class="credits"><a href="https://www.ira-iris.ru/platform/" rel="noreferrer">Кабинет ученика <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></a><button type="button" id="replay" aria-label="Повторить анимацию портрета" title="Повторить анимацию"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
 </section>
 
       <section id="notes" aria-labelledby="notes-title">
